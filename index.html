@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comida de Fin de Año · Tecnólogo en Informática</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <!-- Encabezado estilo invitación -->
+    <header class="hero">
+      <div class="ornament" aria-hidden="true"><span>◆</span></div>
+      <p class="event-kicker">Tecnólogo en Informática</p>
+      <h1 class="hero-title">Comida de Fin de Año</h1>
+      <p class="hero-subtitle">
+        ¡Están todos invitados! Vení, no te la pierdas — queremos pasar un día lindo con ustedes.
+      </p>
+      <div class="date-banner">
+        <span class="date-day">Miércoles</span>
+        <span class="date-main">16 de Diciembre</span>
+        <span class="date-time">21:00 horas</span>
+      </div>
+    </header>
+
+    <!-- Opciones de comida -->
+    <section class="section" aria-labelledby="menu-title">
+      <h2 id="menu-title" class="section-title">Opciones de ticket · Valor $380</h2>
+      <div class="tickets-grid">
+        <article class="ticket-card">
+          <img
+            class="ticket-img"
+            src="https://www.somersetgrill.com/cdn/shop/articles/Lamb_Chops_Cooked_Over_Fire_2_56cd45fb-57a2-4b0b-817e-dbfc07adf21a.webp?v=1777287038&width=2048"
+            alt="Asado de cordero a la parrilla"
+            loading="lazy"
+          />
+          <div class="ticket-body">
+            <div class="ticket-head">
+              <h3>Ticket 1 · Asado de Cordero</h3>
+              <span class="price">$380</span>
+            </div>
+            <p>Asado de cordero con ensalada de lechuga y tomate + refresco o agua.</p>
+          </div>
+        </article>
+        <article class="ticket-card">
+          <img
+            class="ticket-img"
+            src="https://www.cookingwithanadi.com/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fjnfy14uy%2Fproduction%2F332f19ac7dca969e477fd8df4bde5452e91dba79-1918x1080.webp%3Fw%3D1920%26fm%3Dwebp%26q%3D82%26auto%3Dformat&w=1920&q=75"
+            alt="Chorizo al pan con chimichurri"
+            loading="lazy"
+          />
+          <div class="ticket-body">
+            <div class="ticket-head">
+              <h3>Ticket 2 · Chorizo al Pan</h3>
+              <span class="price">$380</span>
+            </div>
+            <p>Chorizo o chori-queso al pan con lechuga y tomate + refresco o agua.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Reservas y medios de pago -->
+    <section class="section payment-box" aria-labelledby="pago-title">
+      <h2 id="pago-title" class="section-title">Reservas y medios de pago</h2>
+      <div class="payment-details">
+        <div>
+          <span class="detail-label">Nombre</span>
+          <strong>Manuel Regino Toscanini Puyol</strong>
+        </div>
+        <div class="prex-row">
+          <div>
+            <span class="detail-label">Cuenta Prex</span>
+            <strong id="prex-number">1259531</strong>
+          </div>
+          <button type="button" class="btn-secondary" id="copy-prex">Copiar Prex</button>
+        </div>
+      </div>
+
+      <div class="whatsapp-notes">
+        <p><strong>Plazo:</strong> tienen tiempo para hacer la transferencia hasta el lunes.</p>
+        <p>
+          <strong>¿Requisito alimentario especial?</strong> Mandá un mensaje al
+          <a href="https://wa.me/59891524089?text=Hola!%20Tengo%20un%20requisito%20alimentario%20especial%20para%20la%20Comida%20de%20Fin%20de%20A%C3%B1o:" target="_blank" rel="noopener">091 524 089</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Formulario conectado a Google Sheets -->
+    <section class="section form-section" aria-labelledby="form-title">
+      <h2 id="form-title" class="section-title">Confirmar asistencia</h2>
+      <form id="rsvp-form" class="rsvp-form" novalidate>
+        <div class="field">
+          <label for="nombre">Nombre y apellido</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            placeholder="Ej: Ana García"
+            required
+          />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="comida">¿Qué vas a comer?</label>
+            <select id="comida" name="comida" required>
+              <option value="Ticket 1 · Asado de Cordero ($380)">Ticket 1 · Asado de Cordero ($380)</option>
+              <option value="Ticket 2 · Chorizo al Pan ($380)">Ticket 2 · Chorizo al Pan ($380)</option>
+              <option value="No como / Solo voy">No como / Solo voy</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="transferiste">¿Ya transferiste?</label>
+            <select id="transferiste" name="transferiste" required>
+              <option value="Sí, ya transferí">Sí, ya transferí</option>
+              <option value="Todavía no">Todavía no</option>
+              <option value="No aplica">No aplica</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Solo visible si todavía no transfirió -->
+        <div id="pending-transfer-note" class="pending-note" hidden>
+          <p>
+            Tenés tiempo hasta el lunes para transferir. Cuando transfieras, avisá por WhatsApp al
+            <a href="https://wa.me/59891524089?text=Hola!%20Ya%20hice%20la%20transferencia%20para%20la%20Comida%20de%20Fin%20de%20A%C3%B1o." target="_blank" rel="noopener">091 524 089</a>.
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="comentario">Requisito alimentario o comentario (opcional)</label>
+          <input
+            type="text"
+            id="comentario"
+            name="comentario"
+            placeholder="Ej: Sin TACC, vegetariano, etc. (o escribí al 091 524 089)"
+          />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="submit-btn">Confirmar</button>
+          <a
+            id="whatsapp-transfer-btn"
+            class="btn-whatsapp"
+            href="https://wa.me/59891524089?text=Hola!%20Ya%20hice%20la%20transferencia%20para%20la%20Comida%20de%20Fin%20de%20A%C3%B1o."
+            target="_blank"
+            rel="noopener"
+            hidden
+          >
+            Avisar transferencia por WhatsApp
+          </a>
+        </div>
+
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Lista en vivo de quienes van -->
+    <section class="section" aria-labelledby="lista-title">
+      <div class="list-header">
+        <h2 id="lista-title" class="section-title">Quiénes van</h2>
+      </div>
+
+      <div id="summary-bar" class="summary-bar" hidden></div>
+      <div id="attendees-list" class="attendees-list">
+        <p class="muted">Cargando respuestas...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
